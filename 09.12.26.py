@@ -97,3 +97,19 @@
 #         result = is_symmetric_tree_verbose(tree)
 #         print(f"Результат: {result}")
 #         print()
+
+#--------5.1
+def are_trees_identical(first: list[int | None], second: list[int | None]) -> bool:
+    def compare(i: int, j: int) -> bool:
+        if i >= len(first) and j >= len(second):
+            return True
+        if i >= len(first) or j >= len(second):
+            return False
+        return first[i] == second[j] and compare(i * 2 + 1, j * 2 + 1) and compare(i * 2 + 2, j * 2 + 2)
+
+    return compare(0, 0)
+
+if __name__ == "__main__":
+    print(are_trees_identical([1, 2, 3], [1, 2, 3]))
+    print(are_trees_identical([1, 2, None], [1, None, 2]))
+    print(are_trees_identical([3, 2, 3], [3, 3, 2]))
