@@ -53,21 +53,47 @@
 # print(is_valid_utf8([235, 140, 4]))
 
 #--------4.1
-def is_symmetric_tree(tree: list[int | None]) -> bool:
-    def mirror(left: int, right: int) -> bool:
-        if left >= len(tree) and right >= len(tree):
-            return True
-        if left >= len(tree) or right >= len(tree):
-            return False
-        if tree[left] != tree[right]:
-            return False
-        return mirror(left * 2 + 1, right * 2 + 2) and mirror(left * 2 + 2, right * 2 + 1)
+# def is_symmetric_tree(tree: list[int | None]) -> bool:
+# #     def mirror(left: int, right: int) -> bool:
+# #         if left >= len(tree) and right >= len(tree):
+# #             return True
+# #         if left >= len(tree) or right >= len(tree):
+# #             return False
+# #         if tree[left] != tree[right]:
+# #             return False
+# #         return mirror(left * 2 + 1, right * 2 + 2) and mirror(left * 2 + 2, right * 2 + 1)
+# #
+# #     if not tree:
+# #         return True
+# #     return mirror(1, 2)
+# #
+# # if __name__ == "__main__":
+# #     print(is_symmetric_tree([1, 2, 2, 3, 4, 4, 3]))
+# #     print(is_symmetric_tree([1, 2, 2, None, 3, None, 3]))
 
-    if not tree:
-        return True
-    return mirror(1, 2)
-
-if __name__ == "__main__":
-    print(is_symmetric_tree([1, 2, 2, 3, 4, 4, 3]))
-    print(is_symmetric_tree([1, 2, 2, None, 3, None, 3]))
-
+#--------4.2
+# def is_symmetric_tree_verbose(tree: list[int | None]) -> bool:
+#     def mirror(left: int, right: int, left_idx: int, right_idx: int) -> bool:
+#         if left >= len(tree) and right >= len(tree):
+#             return True
+#         if left >= len(tree) or right >= len(tree):
+#             l_val = tree[left] if left < len(tree) else None
+#             r_val = tree[right] if right < len(tree) else None
+#             print(f"Данные расходятся в узле {left_idx} (несовпадающие значения: {l_val}, {r_val})")
+#             return False
+#         if tree[left] != tree[right]:
+#             print(f"Данные расходятся в узле {left_idx} (несовпадающие значения: {tree[left]}, {tree[right]})")
+#             return False
+#         return mirror(left * 2 + 1, right * 2 + 2, left_idx * 2 + 1, right_idx * 2 + 2) and \
+#                mirror(left * 2 + 2, right * 2 + 1, left_idx * 2 + 2, right_idx * 2 + 1)
+#
+#     if not tree:
+#         return True
+#     return mirror(1, 2, 1, 2)
+#
+#
+# if __name__ == "__main__":
+#     for tree in ([1, 2, 2, 3, 4, 4, 3], [1, 2, 2, None, 3, None, 3]):
+#         result = is_symmetric_tree_verbose(tree)
+#         print(f"Результат: {result}")
+#         print()
