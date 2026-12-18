@@ -52,3 +52,22 @@
 # print(is_valid_utf8([197, 130, 1]))
 # print(is_valid_utf8([235, 140, 4]))
 
+#--------4.1
+def is_symmetric_tree(tree: list[int | None]) -> bool:
+    def mirror(left: int, right: int) -> bool:
+        if left >= len(tree) and right >= len(tree):
+            return True
+        if left >= len(tree) or right >= len(tree):
+            return False
+        if tree[left] != tree[right]:
+            return False
+        return mirror(left * 2 + 1, right * 2 + 2) and mirror(left * 2 + 2, right * 2 + 1)
+
+    if not tree:
+        return True
+    return mirror(1, 2)
+
+if __name__ == "__main__":
+    print(is_symmetric_tree([1, 2, 2, 3, 4, 4, 3]))
+    print(is_symmetric_tree([1, 2, 2, None, 3, None, 3]))
+
