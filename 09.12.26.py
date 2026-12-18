@@ -99,17 +99,41 @@
 #         print()
 
 #--------5.1
-def are_trees_identical(first: list[int | None], second: list[int | None]) -> bool:
-    def compare(i: int, j: int) -> bool:
-        if i >= len(first) and j >= len(second):
-            return True
-        if i >= len(first) or j >= len(second):
-            return False
-        return first[i] == second[j] and compare(i * 2 + 1, j * 2 + 1) and compare(i * 2 + 2, j * 2 + 2)
+# def are_trees_identical(first: list[int | None], second: list[int | None]) -> bool:
+#     def compare(i: int, j: int) -> bool:
+#         if i >= len(first) and j >= len(second):
+#             return True
+#         if i >= len(first) or j >= len(second):
+#             return False
+#         return first[i] == second[j] and compare(i * 2 + 1, j * 2 + 1) and compare(i * 2 + 2, j * 2 + 2)
+#
+#     return compare(0, 0)
+#
+# if __name__ == "__main__":
+#     print(are_trees_identical([1, 2, 3], [1, 2, 3]))
+#     print(are_trees_identical([1, 2, None], [1, None, 2]))
+#     print(are_trees_identical([3, 2, 3], [3, 3, 2]))
 
-    return compare(0, 0)
+#--------5.2
+def compare_trees(t1: list[int | None], t2: list[int | None]) -> bool:
+    def walk(i: int, j: int) -> bool:
+        a = t1[i] if i < len(t1) else None
+        b = t2[j] if j < len(t2) else None
+        same = True
+        if a != b:
+            print(f"Расхождение в узле {i}: {a} и {b}")
+            same = False
+        if i * 2 + 1 < len(t1) or j * 2 + 1 < len(t2):
+            if not walk(i * 2 + 1, j * 2 + 1):
+                same = False
+        if i * 2 + 2 < len(t1) or j * 2 + 2 < len(t2):
+            if not walk(i * 2 + 2, j * 2 + 2):
+                same = False
+        return same
+    return walk(0, 0)
+
 
 if __name__ == "__main__":
-    print(are_trees_identical([1, 2, 3], [1, 2, 3]))
-    print(are_trees_identical([1, 2, None], [1, None, 2]))
-    print(are_trees_identical([3, 2, 3], [3, 3, 2]))
+    print(compare_trees([1, 2, 3], [1, 2, 3]))
+    print(compare_trees([1, 2, None], [1, None, 2]))
+    print(compare_trees([3, 2, 3], [3, 3, 2]))
